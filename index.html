@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNDANGAN GRAND OPENING</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- COVER -->
+<div id="cover" class="cover">
+    <div class="cover-content">
+        <h1>UNDANGAN</h1>
+        <p>Kepada Yth:</p>
+        <h2 id="namaTamu">Tamu Undangan</h2>
+        <button id="open-btn" class="open-btn">Buka Undangan</button>
+    </div>
+</div>
+
+<!-- ISI UNDANGAN -->
+<div id="invitation" class="invitation-container" style="display: none;">
+
+    <!-- SLIDE 1 -->
+    <div class="slide">
+        <div class="slide-content">
+            <div class="logo-container">
+                <div class="logo-placeholder">PT ELINO SUMBER EKONOMI</div>
+            </div>
+            <h2>GRAND OPENING</h2>
+            <div class="content">
+                <p class="greeting">Assalamualaikum Warahmatullahi Wabarakatuh</p>
+                <p>
+                    Dengan memohon rahmat dan ridho Allah SWT, kami mengundang
+                    Bapak/Ibu/Saudara/i untuk menghadiri acara peresmian operasional
+                    unit bisnis terbaru kami.
+                </p>
+                <h3 class="company-name">PT. ELINO SUMBER EKONOMI</h3>
+                <p class="project-info"><strong>SPBU 55.622.34 - PERTAMINA</strong></p>
+            </div>
+        </div>
+        <div class="navigation">
+            <button class="nav-btn next-btn">Selanjutnya</button>
+        </div>
+    </div>
+
+    <!-- SLIDE 2 -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2 class="title-with-ornament">Pelaksanaan Acara</h2>
+            <div class="content">
+                <div class="event-detail">
+
+                    <div class="detail-item">
+                        <div class="detail-text">
+                            <span class="label">HARI / TANGGAL</span>
+                            <span class="value">Kamis Pahing, 15 Januari 2026</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-text">
+                            <span class="label">WAKTU</span>
+                            <span class="value">19.00 WIB (Ba'da Isya)</span>
+                        </div>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-text">
+                            <span class="label">ALAMAT</span>
+                            <span class="value">SPBU PERTAMINA SUKOLILO</span>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div class="navigation">
+            <button class="nav-btn prev-btn">Sebelumnya</button>
+            <button class="nav-btn next-btn">Selanjutnya</button>
+        </div>
+    </div>
+
+    <!-- SLIDE 3 -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>Terima Kasih</h2>
+            <div class="content closing-content">
+                <p>
+                    Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
+                    Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+                </p>
+                <p class="greeting">Wassalamualaikum Warahmatullahi Wabarakatuh</p>
+
+                <div class="family-signature">
+                    <p class="signature-title">Hormat Kami,</p>
+                    <p><strong>KEL. BESAR PT. ELINO SUMBER EKONOMI</strong></p>
+                    <p>IBU HJ. ELIS SURTIYAH</p>
+                    <p>dr. DENY EKO LIS JIYANTONO / dr. NURLAILI ARBA'ATIN HASANAH</p>
+                </div>
+            </div>
+        </div>
+        <div class="navigation">
+            <button class="nav-btn prev-btn">Sebelumnya</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- SCRIPT 1: BATASI NAMA TAMU -->
+<script>
+    const daftarTamu = [
+        "Pak Aji",
+        "Ibu Siti",
+        "Bapak Budi",
+        "Dr. Andi",
+        "Tim IT RS"
+    ].map(n => n.toLowerCase());
+
+    const params = new URLSearchParams(window.location.search);
+    const namaAsli = params.get("to");
+    const nama = namaAsli ? namaAsli.toLowerCase() : null;
+
+    const namaTamu = document.getElementById("namaTamu");
+
+    if (nama && daftarTamu.includes(nama)) {
+        namaTamu.innerText = namaAsli;
+    } else {
+        namaTamu.innerText = "Undangan Tidak Terdaftar";
+        namaTamu.style.color = "red";
+    }
+</script>
+
+<!-- SCRIPT 2: TOMBOL BUKA UNDANGAN -->
+<script>
+    const openBtn = document.getElementById("open-btn");
+    const cover = document.getElementById("cover");
+    const invitation = document.getElementById("invitation");
+
+    openBtn.addEventListener("click", () => {
+        cover.style.display = "none";
+        invitation.style.display = "block";
+        window.scrollTo(0, 0);
+    });
+</script>
+
+<!-- SCRIPT 3: NAVIGASI SLIDE -->
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll(".slide");
+
+    function updateSlides() {
+        slides.forEach((slide, index) => {
+            slide.style.display = index === currentSlide ? "block" : "none";
+
+            const prevBtn = slide.querySelector(".prev-btn");
+            const nextBtn = slide.querySelector(".next-btn");
+
+            if (prevBtn) prevBtn.disabled = currentSlide === 0;
+            if (nextBtn) nextBtn.disabled = currentSlide === slides.length - 1;
+        });
+
+        window.scrollTo(0, 0);
+    }
+
+    document.querySelectorAll(".next-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                updateSlides();
+            }
+        });
+    });
+
+    document.querySelectorAll(".prev-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlides();
+            }
+        });
+    });
+
+    updateSlides();
+</script>
+
+</body>
+</html>
